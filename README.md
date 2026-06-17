@@ -32,3 +32,39 @@ O projeto foi desenhado seguindo as melhores práticas da indústria para desaco
 │   └── analytical_queries.sql # Queries avançadas e análises de negócio
 ├── .gitignore              # Ignora arquivos temporários e logs
 └── README.md               # Documentação do projeto
+```
+
+🧠 Abstração de Negócio & Insights Extraídos (SQL Avançado)
+Mais do que escrever sintaxe SQL, este projeto aplicou o "Método das 3 Perguntas Sagradas" para traduzir dores de negócio em queries estruturadas:
+
+- Por quem o dado será agrupado? (Dimensão / GROUP BY)
+- O que precisa ser medido? (Métrica / Funções de Agregação)
+- Existe alguma restrição? (Filtro / WHERE)
+
+Abaixo estão os 3 principais estudos analíticos gerados na camada Gold do banco:
+
+### 1. Tempestade Perfeita de Saúde Comportamental (Feature Engineering)
+Problema: Identificar a penetração de múltiplos fatores de risco combinados (Sono Ruim + Álcool Alto + Fumante Ativo) por Faixa Etária.
+
+   - Abstração Aplicada: Agrupamento condicional por faixas etárias utilizando CASE WHEN combinado com métricas de penetração percentual. Essencial para times de Ciência de Dados criarem scores de risco para modelos preditivos.
+
+### 2. Profiling Multidimensional de Renda (Agregações Complexas)
+Problema: Analisar o comportamento financeiro (income) de pacientes com histórico de doença mental, cruzando estado civil e status de emprego de forma hierárquica.
+
+  - Abstração Aplicada: Utilização do operador avançado CUBE, gerando relatórios de todas as combinações possíveis de sub-agregações em uma única passagem pelos dados. Ajuda o time de engenharia a rastrear volatilidades e criar regras de Data Quality.
+
+### 3. Análise Estatística de Idade (Distribuição de Dados)
+Problema: Entender o espalhamento estatístico e demográfico dos registros no banco.
+
+   - Abstração Aplicada: Computação de Média, Desvio Padrão (STDDEV) e fatiamento por quartis estatísticos (Q1, Mediana/Q2, Q3) através da função PERCENTILE_CONT.
+
+(Os scripts SQL completos com a resolução dos desafios e análises de sequência/média móvel encontram-se na pasta /sql).
+
+## 🚀 Principais Aprendizados como Engenheiro de Dados  
+
+- **Isolamento com Docker:** Entendimento prático de sistemas de arquivos isolados e uso do docker cp para transferência segura de volumes.
+- **Data Lineage (DVC):** Gerenciamento e tagueamento de grandes volumes de dados sem poluir o histórico de commits do Git.
+- **Performance em Ingestão:** Uso do comando COPY com mapeamento explícito de colunas, evitando o erro clássico de tipagem com campos SERIAL PRIMARY KEY.
+- **Pensamento Analítico:** Capacidade de fatiar um enunciado de negócio complexo e estruturar agrupamentos, filtros e métricas antes de iniciar a codificação.
+
+✉️ Contato: Halbert Soares - www.linkedin.com/in/halbert-soares-252a7393
