@@ -1,0 +1,4 @@
+[core]
+    remote = meu_remoto
+['remote "meu_remoto"']
+    url = /tmp/dvc_storage
